@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Privacy Shield — Your Screen. Your Business.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#4ae176",
+              "primary": "#acc7ff",
+              "tertiary-container": "#00a74b",
+              "on-primary-fixed-variant": "#004492",
+              "on-tertiary-fixed": "#002109",
+              "secondary": "#cabeff",
+              "primary-container": "#508ff8",
+              "on-secondary-fixed": "#1c0062",
+              "outline-variant": "#424753",
+              "secondary-fixed-dim": "#cabeff",
+              "on-error-container": "#ffdad6",
+              "inverse-primary": "#005bbf",
+              "on-tertiary-fixed-variant": "#005321",
+              "primary-fixed-dim": "#acc7ff",
+              "on-secondary": "#32009a",
+              "on-surface-variant": "#c2c6d5",
+              "outline": "#8c909e",
+              "on-secondary-fixed-variant": "#4918c8",
+              "on-background": "#e2e2e8",
+              "surface-variant": "#333539",
+              "tertiary-fixed": "#6bff8f",
+              "on-primary-fixed": "#001a40",
+              "on-tertiary-container": "#003111",
+              "surface-container-highest": "#333539",
+              "on-primary": "#002f68",
+              "surface-bright": "#37393e",
+              "background": "#111318",
+              "secondary-container": "#4918c8",
+              "surface-container-low": "#1a1c20",
+              "primary-fixed": "#d7e2ff",
+              "surface-dim": "#111318",
+              "surface-container": "#1e2024",
+              "on-surface": "#e2e2e8",
+              "on-tertiary": "#003915",
+              "on-secondary-container": "#b9aaff",
+              "on-error": "#690005",
+              "error-container": "#93000a",
+              "inverse-on-surface": "#2f3035",
+              "surface-container-high": "#282a2e",
+              "surface": "#111318",
+              "surface-container-lowest": "#0c0e12",
+              "tertiary": "#4ae176",
+              "error": "#ffb4ab",
+              "on-primary-container": "#00285b",
+              "inverse-surface": "#e2e2e8",
+              "surface-tint": "#acc7ff",
+              "secondary-fixed": "#e6deff"
+            },
+            fontFamily: {
+              "headline": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(51, 53, 57, 0.6);
+        backdrop-filter: blur(12px);
+      }
+      .privacy-pulse {
+        box-shadow: 0 0 0 0 rgba(172, 199, 255, 0.4);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(172, 199, 255, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(172, 199, 255, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(172, 199, 255, 0); }
+      }
+      .hero-gradient {
+        background: radial-gradient(circle at 50% 50%, rgba(172, 199, 255, 0.05) 0%, rgba(17, 19, 24, 0) 70%);
+      }
+    </style>
+<style>
+  @keyframes demo-cursor {
+    0% { transform: translate(150%, 150%); opacity: 0; }
+    15% { transform: translate(150%, 150%); opacity: 1; }
+    40% { transform: translate(50%, 40%); opacity: 1; }
+    50% { transform: translate(50%, 40%) scale(0.9); opacity: 1; }
+    60% { transform: translate(50%, 40%) scale(1); opacity: 1; }
+    85% { transform: translate(50%, 40%); opacity: 1; }
+    100% { transform: translate(50%, 40%); opacity: 0; }
+  }
+
+  @keyframes demo-shortcut {
+    0%, 45% { opacity: 0; transform: translate(-50%, -40%) scale(0.8); }
+    50%, 85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+  }
+
+  @keyframes demo-blur {
+    0%, 50% { backdrop-filter: blur(0px); background: transparent; }
+    60%, 85% { backdrop-filter: blur(12px); background: rgba(0,0,0,0.1); }
+    100% { backdrop-filter: blur(0px); background: transparent; }
+  }
+
+  .animate-demo-cursor { animation: demo-cursor 4s infinite; }
+  .animate-demo-shortcut { animation: demo-shortcut 4s infinite; }
+  .animate-demo-blur { animation: demo-blur 4s infinite; }
+</style></head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary/30 selection:text-primary">
+<!-- Navigation Header -->
+<nav class="sticky top-0 w-full z-50 bg-slate-900/60 backdrop-blur-xl shadow-2xl shadow-black/20">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 py-4">
+<div class="text-xl font-bold text-slate-100 tracking-tighter flex items-center gap-2">
+<img alt="Privacy Shield Logo" class="w-7 h-7 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhnge_H1fs93vhI3FTOhoPGeJw6aUoDMtXr9lsXIGji79bxEIgJCMreMJ5n1phqc712xDpCqi3kyyfwAttl3bamnUM9EWV-Ha53wCIbhgeO59VWSAZcWMJgfmgIVLM0TruPoXJERr_H3yOsNUjG6ndFM0lKCy0BwPbHKzcmlU_lS5eWjAB8Y5N8BJXZtUJhD2iTV5rrL-0QsegyqTayzVZ9G736B5R5UNZzu78PG0GNV6HM9z6CkhjvfL4x4hJX5lYCWuI84N0yKw"/>
+<span>Privacy Shield</span>
+</div>
+<div class="hidden md:flex gap-8 items-center text-slate-400 font-sans antialiased headline-lg font-bold tracking-tight">
+<a class="text-blue-400 font-semibold transition-colors" href="#">Home</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Features</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Privacy</a>
+<a class="bg-primary-container text-on-primary-container px-5 py-2 rounded-full hover:scale-95 active:scale-90 transition-transform flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                    Add to Chrome — It's Free
+                </a>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex flex-col items-center justify-center text-center px-6 overflow-hidden hero-gradient">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-20 pointer-events-none">
+<div class="absolute top-20 left-1/4 w-96 h-96 bg-primary blur-[120px] rounded-full"></div>
+<div class="absolute bottom-20 right-1/4 w-96 h-96 bg-secondary-container blur-[120px] rounded-full"></div>
+</div>
+<div class="max-w-4xl z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/20 mb-8 animate-fade-in">
+<span class="text-tertiary-fixed-dim text-xs font-bold tracking-widest uppercase">Trusted Secure System</span>
+</div>
+<h1 class="text-5xl md:text-[72px] font-bold tracking-tight text-on-surface leading-[1.1] mb-6">
+                    Your Screen. <br class="hidden md:block"/> <span class="text-primary">Your Business.</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Stop worrying about accidental exposure. Privacy Shield blurs sensitive content, masks your tabs, and keeps your screen private — in one click.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-bold text-lg hover:shadow-[0_0_30px_rgba(172,199,255,0.3)] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="add_moderator" style="font-variation-settings: 'FILL' 1;">add_moderator</span>
+                        Add to Chrome — Free
+                    </button>
+<button class="px-8 py-4 rounded-full font-bold text-lg border border-outline-variant/30 text-on-surface hover:bg-surface-bright transition-colors flex items-center gap-2">
+                        See How It Works
+                        <span class="material-symbols-outlined" data-icon="arrow_downward">arrow_downward</span>
+</button>
+</div>
+<div class="mt-12 text-on-surface-variant/60 text-sm font-medium tracking-wide">
+                    ⭐⭐⭐⭐⭐ 5.0 rating · Trusted by remote workers, creators &amp; teams
+                </div>
+</div>
+<!-- Browser Mockup -->
+<div class="mt-20 w-full max-w-5xl mx-auto relative group">
+<div class="bg-surface-container-high rounded-t-xl border-x border-t border-outline-variant/20 p-2 flex items-center gap-2">
+<div class="flex gap-1.5 ml-2">
+<div class="w-3 h-3 rounded-full bg-error-container/50"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary-container/50"></div>
+<div class="w-3 h-3 rounded-full bg-primary-container/50"></div>
+</div>
+<div class="bg-surface-container-low rounded-lg px-4 py-1 text-xs text-on-surface-variant/50 flex-1 mx-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="lock">lock</span>
+                        dashboard.internal-bank-records.com
+                    </div>
+</div>
+<div class="relative overflow-hidden border-x border-b border-outline-variant/20 rounded-b-xl shadow-2xl">
+<img class="w-full aspect-video object-cover grayscale opacity-40" data-alt="Screenshot of a complex financial dashboard with data visualizations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ1iu-TSg-yblr2bDfp80a6qBKuuFnND4FVmg-0N5sSgM4RO_hKaOxrq_lqZAG_Mbk-_rK3ab5NvWVyPsnmX_aXOCgQLQGPfjn32su4idoEyX_YuR9aKEHHJV9cyettort-8nCyZRCwPQs3j_5onWXDwWVBuDh6HdFNJWLsSVqAeASb6OAOV7smTkSn-U8rNxxZOLH4yiG8akg4spqu9dijJD0HwMQzc8vaSquBBDI5fCYYt2u4c4hYlt55m1DtCtLULa7qLmKReY"/>
+<div class="absolute inset-0 backdrop-blur-2xl flex items-center justify-center bg-surface-dim/40 transition-all duration-700">
+<div class="flex flex-col items-center">
+<div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center privacy-pulse mb-6">
+<span class="material-symbols-outlined text-on-primary text-5xl" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<span class="text-primary font-bold tracking-widest uppercase text-sm">Privacy Shield Active</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Problem Section -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-bold mb-4">That moment of panic. <span class="text-error">You know the one.</span></h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">The world is your office, but your screen is a window into your personal life.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="glass-card p-8 rounded-xl border border-error-container/10 group hover:border-error-container/30 transition-all">
+<div class="w-12 h-12 rounded-full bg-error-container/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-error" data-icon="screen_share">screen_share</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Screen Sharing</h3>
+<p class="text-on-surface-variant leading-relaxed">Presenting a deck when a Slack notification reveals a private salary discussion or a doctor's appointment.</p>
+</div>
+<div class="glass-card p-8 rounded-xl border border-error-container/10 group hover:border-error-container/30 transition-all">
+<div class="w-12 h-12 rounded-full bg-error-container/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-error" data-icon="coffee">coffee</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Public Spaces</h3>
+<p class="text-on-surface-variant leading-relaxed">Working in a café with a nosey neighbor looking over your shoulder at sensitive client emails.</p>
+</div>
+<div class="glass-card p-8 rounded-xl border border-error-container/10 group hover:border-error-container/30 transition-all">
+<div class="w-12 h-12 rounded-full bg-error-container/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-error" data-icon="videocam">videocam</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Recording Tutorials</h3>
+<p class="text-on-surface-variant leading-relaxed">Spending hours in post-production blurring out your API keys and personal account IDs one by one.</p>
+</div>
+</div>
+</section>
+<!-- Solution Intro -->
+<section class="bg-surface-container-low py-32 px-6 text-center">
+<div class="max-w-3xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">Privacy Shield has you covered.</h2>
+<p class="text-xl text-on-surface-variant leading-relaxed">
+                    Designed for the modern professional, our extension operates in total silence. Zero data sent to servers. Zero configuration required to start. Always ready to protect your sanctuary.
+                </p>
+</div>
+</section>
+<!-- Features Section (Asymmetric Grid) -->
+<section class="py-24 px-6 max-w-7xl mx-auto space-y-32">
+<!-- Feature 1 -->
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="order-2 md:order-1">
+<div class="bg-surface-container-high p-4 rounded-xl shadow-2xl"><div class="relative bg-surface rounded-lg overflow-hidden aspect-video">
+<img class="w-full h-full object-cover" data-alt="A clean analytics dashboard being partially blurred with a mouse click" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASqUTey-UKGvEzECsPoO4EJR-MX05bN-jJIsWid7jb3c3jkgmIWdTmLbNPoLHWePuPVXgN4FShgRf76TpcX8ADzJKrSH9ze4sQDzTpe95LqLcnVmuA_TqGmOLFFdtKQzVQRXgSBbUNijNZA9BLYht5pWcx002T90p-rq6HofyJRZOPzbaUwDvH-2f-LViNU3_sS1IbzRnt4GYCCm-bFm_qwXO3qTESmvh4XLLNPk-MaOTEU3tB21_EnI3va2QaSIIOecpx9P7Pwoc"/>
+<!-- Target Blur Area -->
+<div class="absolute top-[20%] left-[20%] w-[40%] h-[30%] rounded-lg animate-demo-blur border border-white/5"></div>
+<!-- Animated Shortcut -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+<div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-lg border border-white/20 text-white font-mono text-sm animate-demo-shortcut">
+            Alt + Click
+        </div>
+</div>
+<!-- Animated Cursor -->
+<div class="absolute top-0 left-0 z-30 pointer-events-none animate-demo-cursor">
+<span class="material-symbols-outlined text-white drop-shadow-lg" style="font-variation-settings: 'FILL' 1; font-size: 32px;">near_me</span>
+</div>
+</div></div>
+</div>
+<div class="order-1 md:order-2">
+<span class="text-primary font-bold tracking-widest uppercase text-xs block mb-4">Precision Control</span>
+<h3 class="text-3xl font-bold mb-6">Selective Element Blur</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-6">
+                        Hold <span class="font-mono bg-surface-container-high px-2 py-1 rounded">Alt</span> and click anything to blur it instantly. Passwords, emails, personal data — hidden on demand. Persists across reloads.
+                    </p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="order-1">
+<span class="text-primary font-bold tracking-widest uppercase text-xs block mb-4">Presentation Mode</span>
+<h3 class="text-3xl font-bold mb-6">Full-Page Blur Overlay</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-6">
+                        Activate a frosted glass overlay across the entire page. Drag the reveal edge to show only what your audience needs to see.
+                    </p>
+</div>
+<div class="order-2">
+<div class="bg-surface-container-high p-4 rounded-xl shadow-2xl relative overflow-hidden group">
+<img class="w-full aspect-video object-cover rounded-lg" data-alt="Code editor with a frosted glass pane sliding over it" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCamkr5wFc4m6osj84vAw03VgtJSIl5vHgUHSPrA20P8HMn50klaj_SZBgMX2PsQMr1wazPFo48AXIKxTIUzvA50Q_UHqz91pNRonZqxEfQWTGSO1mzYV0YRVEYgcjxGeoG0CoAWZSmwN3wQolVbkmDuytFxuh3Rb4cLehXSM2bUqn5b52YHlEyn9zulQmR0uEzJqPn-r73WcvgwwCLiGaGxMvMaRNSJC_vkD_urJvF37zg1BhDzRtvC-zR4UjOLzge_wWRrXSlu5E"/>
+<div class="absolute inset-y-0 left-0 w-2/3 backdrop-blur-2xl bg-white/5 border-r border-white/20 flex items-center justify-end pr-2">
+<div class="w-1 h-12 bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="order-2 md:order-1">
+<div class="bg-surface-container-high p-6 rounded-xl space-y-3"><div class="relative bg-surface rounded-lg overflow-hidden aspect-video">
+<img class="w-full h-full object-cover" data-alt="A clean analytics dashboard being partially blurred with a mouse click" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASqUTey-UKGvEzECsPoO4EJR-MX05bN-jJIsWid7jb3c3jkgmIWdTmLbNPoLHWePuPVXgN4FShgRf76TpcX8ADzJKrSH9ze4sQDzTpe95LqLcnVmuA_TqGmOLFFdtKQzVQRXgSBbUNijNZA9BLYht5pWcx002T90p-rq6HofyJRZOPzbaUwDvH-2f-LViNU3_sS1IbzRnt4GYCCm-bFm_qwXO3qTESmvh4XLLNPk-MaOTEU3tB21_EnI3va2QaSIIOecpx9P7Pwoc"/>
+<!-- Target Blur Area -->
+<div class="absolute top-[20%] left-[20%] w-[40%] h-[30%] rounded-lg animate-demo-blur border border-white/5"></div>
+<!-- Animated Shortcut -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+<div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-lg border border-white/20 text-white font-mono text-sm animate-demo-shortcut">
+            Alt + Click
+        </div>
+</div>
+<!-- Animated Cursor -->
+<div class="absolute top-0 left-0 z-30 pointer-events-none animate-demo-cursor">
+<span class="material-symbols-outlined text-white drop-shadow-lg" style="font-variation-settings: 'FILL' 1; font-size: 32px;">near_me</span>
+</div>
+</div></div>
+</div>
+<div class="order-1 md:order-2">
+<span class="text-primary font-bold tracking-widest uppercase text-xs block mb-4">Stealth Mode</span>
+<h3 class="text-3xl font-bold mb-6">Meeting Mode</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-6">
+                        One click. Every tab masked. Meeting Mode auto-detects your camera and mic and hides all tab titles and favicons before anyone sees them.
+                    </p>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="order-1">
+<span class="text-primary font-bold tracking-widest uppercase text-xs block mb-4">Your Workflow</span>
+<h3 class="text-3xl font-bold mb-6">Fully Customizable</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-6">
+                        Set blur intensity per site. Build Always Blur and Never Blur lists. Switch dark, light, or system themes. Built around your workflow.
+                    </p>
+</div>
+<div class="order-2">
+<div class="bg-surface-container-high p-8 rounded-3xl border border-outline-variant/20 flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<span class="font-bold">Blur Intensity</span>
+<span class="text-primary font-mono">85%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full w-[85%] bg-primary"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-primary/20 flex flex-col items-center">
+<span class="material-symbols-outlined mb-2" data-icon="dark_mode">dark_mode</span>
+<span class="text-xs uppercase font-bold tracking-tighter">Dark</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl flex flex-col items-center opacity-40">
+<span class="material-symbols-outlined mb-2" data-icon="light_mode">light_mode</span>
+<span class="text-xs uppercase font-bold tracking-tighter">Light</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Who It's For -->
+<section class="py-24 px-6 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-3xl md:text-4xl font-bold text-center mb-16">Built for anyone with a screen and <span class="text-primary">something to protect.</span></h2>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 block" data-icon="home_work">home_work</span>
+<h4 class="font-bold text-sm">Remote Workers</h4>
+</div>
+<div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 block" data-icon="movie_edit">movie_edit</span>
+<h4 class="font-bold text-sm">Content Creators</h4>
+</div>
+<div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 block" data-icon="school">school</span>
+<h4 class="font-bold text-sm">Educators</h4>
+</div>
+<div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 block" data-icon="groups">groups</span>
+<h4 class="font-bold text-sm">Teams</h4>
+</div>
+<div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform col-span-2 md:col-span-1">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 block" data-icon="flight_takeoff">flight_takeoff</span>
+<h4 class="font-bold text-sm">Travelers</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Zero Data Promise -->
+<section class="py-24 px-6 relative overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-tertiary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="max-w-4xl mx-auto glass-card p-12 rounded-[40px] border border-tertiary-fixed-dim/20 text-center relative z-10">
+<div class="w-16 h-16 bg-tertiary-container/30 rounded-2xl flex items-center justify-center mx-auto mb-8 border border-tertiary/30">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="enhanced_encryption" style="font-variation-settings: 'FILL' 1;">enhanced_encryption</span>
+</div>
+<h2 class="text-3xl md:text-4xl font-bold mb-6">We can't see your screen. <br/>And neither can anyone else.</h2>
+<div class="grid md:grid-cols-3 gap-8 mt-12">
+<div class="space-y-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="cloud_off">cloud_off</span>
+<h5 class="font-bold text-sm uppercase tracking-widest">100% Local</h5>
+<p class="text-xs text-on-surface-variant">Processing happens exclusively in your browser.</p>
+</div>
+<div class="space-y-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="no_accounts">no_accounts</span>
+<h5 class="font-bold text-sm uppercase tracking-widest">No Data Sent</h5>
+<p class="text-xs text-on-surface-variant">We don't even have a database for your content.</p>
+</div>
+<div class="space-y-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="visibility">visibility</span>
+<h5 class="font-bold text-sm uppercase tracking-widest">Open to Inspection</h5>
+<p class="text-xs text-on-surface-variant">Clean code with zero hidden tracking scripts.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+<h2 class="text-center text-3xl font-bold mb-20 uppercase tracking-widest text-on-surface-variant/40">The Three Step Protocol</h2>
+<div class="grid md:grid-cols-3 gap-12 relative">
+<div class="hidden md:block absolute top-12 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-outline-variant/30 to-transparent"></div>
+<div class="text-center space-y-6 relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant/30 mx-auto flex items-center justify-center font-mono text-primary font-bold">01</div>
+<h3 class="text-xl font-bold">Install</h3>
+<p class="text-on-surface-variant">Add to Chrome from the Web Store in two clicks.</p>
+</div>
+<div class="text-center space-y-6 relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant/30 mx-auto flex items-center justify-center font-mono text-primary font-bold">02</div>
+<h3 class="text-xl font-bold">Configure</h3>
+<p class="text-on-surface-variant">Set your default blur intensity and active modes.</p>
+</div>
+<div class="text-center space-y-6 relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant/30 mx-auto flex items-center justify-center font-mono text-primary font-bold">03</div>
+<h3 class="text-xl font-bold">Present</h3>
+<p class="text-on-surface-variant">Click the shield and go live with total confidence.</p>
+</div>
+</div>
+</section>
+<!-- Reviews -->
+<section class="py-24 px-6 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="grid md:grid-cols-3 gap-8">
+<div class="glass-card p-8 rounded-3xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface italic leading-relaxed">"Essential for my remote sessions. I used to spend 20 minutes prepping tabs, now I just click the shield."</p>
+</div>
+<div class="mt-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/20"></div>
+<div>
+<h5 class="font-bold text-sm">Sarah Jenkins</h5>
+<p class="text-xs text-on-surface-variant">Senior Product Designer</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-3xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface italic leading-relaxed">"The Alt-Click to blur feature is magic. Best extension for recording software tutorials hands down."</p>
+</div>
+<div class="mt-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20"></div>
+<div>
+<h5 class="font-bold text-sm">Marcus Chen</h5>
+<p class="text-xs text-on-surface-variant">YouTuber &amp; Educator</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-3xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface italic leading-relaxed">"Total peace of mind in Starbucks. I can work on sensitive spreadsheets without fear."</p>
+</div>
+<div class="mt-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20"></div>
+<div>
+<h5 class="font-bold text-sm">Elena Rodriguez</h5>
+<p class="text-xs text-on-surface-variant">Legal Consultant</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 px-6">
+<div class="max-w-5xl mx-auto rounded-[48px] bg-gradient-to-br from-primary-container via-[#32009a] to-background p-12 md:p-24 text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none"></div>
+<div class="relative z-10">
+<h2 class="text-4xl md:text-6xl font-bold mb-8 tracking-tight">Stop editing. Stop panicking. <br/>Start presenting.</h2>
+<p class="text-xl text-primary-fixed mb-12 max-w-2xl mx-auto">Free forever. No account. No data collected. Just privacy.</p>
+<button class="bg-on-surface text-surface-dim px-12 py-5 rounded-full font-bold text-xl hover:scale-105 transition-transform shadow-2xl flex items-center gap-4 mx-auto">
+<span class="material-symbols-outlined" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                        Add to Chrome — It's Free
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-950 w-full py-12 px-6 mt-20 border-t border-slate-800/50">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center max-w-7xl mx-auto">
+<div class="space-y-4 mb-8 md:mb-0">
+<div class="text-lg font-bold text-slate-200 flex items-center gap-2">
+<img alt="Privacy Shield Logo" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhnge_H1fs93vhI3FTOhoPGeJw6aUoDMtXr9lsXIGji79bxEIgJCMreMJ5n1phqc712xDpCqi3kyyfwAttl3bamnUM9EWV-Ha53wCIbhgeO59VWSAZcWMJgfmgIVLM0TruPoXJERr_H3yOsNUjG6ndFM0lKCy0BwPbHKzcmlU_lS5eWjAB8Y5N8BJXZtUJhD2iTV5rrL-0QsegyqTayzVZ9G736B5R5UNZzu78PG0GNV6HM9z6CkhjvfL4x4hJX5lYCWuI84N0yKw"/>
+                    Privacy Shield
+                </div>
+<p class="body-md leading-relaxed text-slate-400 max-w-xs">The premium layer of protection for the digital sanctuary you call your browser.</p>
+</div>
+<div class="flex flex-wrap gap-8 items-center">
+<a class="text-slate-500 hover:text-slate-300 hover:text-blue-400 transition-colors" href="#">Chrome Web Store</a>
+<a class="text-slate-500 hover:text-slate-300 hover:text-blue-400 transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-slate-300 hover:text-blue-400 transition-colors" href="#">Developer Credit</a>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-900 flex justify-between items-center text-slate-600 text-xs">
+<p>© 2024 Privacy Shield. All rights reserved.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-sm" data-icon="lock_open">lock_open</span>
+<span class="font-mono">VERIFIED SECURE V.2.0</span>
+</div>
+</div>
+</footer>
+</body></html>
